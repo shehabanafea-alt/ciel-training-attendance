@@ -986,7 +986,7 @@ async function fetchSignatures(ids){
     Object.entries(map || {}).forEach(([k, v]) => SIG_CACHE.set(k, v));
   }
 }
-function sessionLink(id){ return location.href.split('#')[0] + '#/session/' + id; }
+function sessionLink(id){ return location.origin + location.pathname + '#/session/' + id; }
 
 async function renderSessionDetail(id){
   document.title = 'Session · Training Attendance';
