@@ -141,6 +141,16 @@ a{color:var(--glass)}
 .day-btn[aria-checked="true"]{border-color:var(--marina);background:rgba(18,71,105,.08);box-shadow:0 0 0 3px rgba(18,71,105,.15)}
 @media (prefers-color-scheme:dark){.day-btn[aria-checked="true"]{border-color:var(--glass);background:rgba(18,130,193,.14);box-shadow:0 0 0 3px rgba(18,130,193,.25)}}
 .field.has-error .days .day-btn{border-color:var(--err)}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice-row .day-btn{text-align:center;min-height:56px;font-size:15px;font-weight:600}
+.field.has-error .choice-row .day-btn{border-color:var(--err)}
+.switch{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;margin-bottom:16px}
+.switch input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--marina);flex:none}
+.switch b{display:block;font-size:14px}
+.switch span{display:block;font-size:12.5px;color:var(--muted)}
+.meal-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.meal-chip{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.meal-chip.veg{background:var(--ok-bg);color:var(--ok);border-color:transparent}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tab{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -516,6 +526,14 @@ function renderForm(s, depts){
         <input class="input hidden" id="section_other" placeholder="Type your section" maxlength="120" style="margin-top:8px" autocapitalize="words">
         <div class="err-msg">Please choose your section.</div>
       </div>
+      ${s.ask_meal ? `<div class="field" id="fld-meal">
+        <label id="meal-label">Meal Preference</label>
+        <div class="choice-row" role="radiogroup" aria-labelledby="meal-label">
+          <button type="button" class="day-btn meal-btn" role="radio" aria-checked="false" data-meal="Veg">Veg</button>
+          <button type="button" class="day-btn meal-btn" role="radio" aria-checked="false" data-meal="Non-Veg">Non-Veg</button>
+        </div>
+        <div class="err-msg">Please choose your meal preference.</div>
+      </div>` : ''}
       <div class="field" id="fld-sig">
         <label id="sig-label">Signature <span class="hint">· sign with your finger</span></label>
         <div class="sig-box" id="sig-box" role="img" aria-labelledby="sig-label">
@@ -539,14 +557,22 @@ function renderForm(s, depts){
   let day = nDays(s) > 1 ? 0 : 1;
   function setDay(n){
     day = n;
-    document.querySelectorAll('.day-btn').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.day) === n)));
+    document.querySelectorAll('.day-btn[data-day]').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.day) === n)));
     if(n) clearErr('fld-day');
   }
   if(nDays(s) > 1){
     const t = todayDubai();
     for(let i = 1; i <= nDays(s); i++) if(dayDate(s, i) === t) setDay(i);
-    document.querySelectorAll('.day-btn').forEach(b => b.addEventListener('click', () => { setDay(Number(b.dataset.day)); saveDraft(); }));
+    document.querySelectorAll('.day-btn[data-day]').forEach(b => b.addEventListener('click', () => { setDay(Number(b.dataset.day)); saveDraft(); }));
   }
+  // ---- meal preference (only when the admin switched it on for this session)
+  let meal = '';
+  function setMeal(m){
+    meal = m;
+    document.querySelectorAll('.meal-btn').forEach(b => b.setAttribute('aria-checked', String(b.dataset.meal === m)));
+    if(m) clearErr('fld-meal');
+  }
+  document.querySelectorAll('.meal-btn').forEach(b => b.addEventListener('click', () => { setMeal(b.dataset.meal); saveDraft(); }));
 
   // keyboard toggle for IDs that contain letters
   $('#kbd').onclick = () => {
@@ -630,12 +656,13 @@ function renderForm(s, depts){
   // ---- draft kept on this phone until submitted (protects against reloads / weak Wi-Fi)
   const draftKey = 'ciel_att_draft_' + s.id;
   function saveDraft(){
-    try{ sessionStorage.setItem(draftKey, JSON.stringify({day, id:f.id.value, name:f.name.value, pos:f.pos.value, dept:f.dept.value, deptO:f.deptO.value, sec:f.sec.value, secO:f.secO.value, sig: pad.isEmpty() ? null : pad.toDataURL()})); }catch(e){}
+    try{ sessionStorage.setItem(draftKey, JSON.stringify({day, meal, id:f.id.value, name:f.name.value, pos:f.pos.value, dept:f.dept.value, deptO:f.deptO.value, sec:f.sec.value, secO:f.secO.value, sig: pad.isEmpty() ? null : pad.toDataURL()})); }catch(e){}
   }
   try{
     const d = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
     if(d){
       if(d.day && nDays(s) > 1) setDay(d.day);
+      if(d.meal && s.ask_meal) setMeal(d.meal);
       f.id.value = d.id || ''; f.name.value = d.name || ''; f.pos.value = d.pos || '';
       if(d.dept){ f.dept.value = d.dept; fillSections(d.sec); if(d.sec === OTHER){ f.sec.value = OTHER; f.sec.classList.add('hidden'); f.secO.classList.remove('hidden'); } }
       f.deptO.value = d.deptO || ''; f.secO.value = d.secO || '';
@@ -662,6 +689,7 @@ function renderForm(s, depts){
     if(!v.pos) bad('fld-pos', f.pos);
     if(!v.dept) bad('fld-dept', f.dept.value === OTHER ? f.deptO : f.dept, f.dept.value === OTHER ? 'Please type your department.' : 'Please choose your department.');
     if(!v.sec) bad('fld-sec', f.sec.classList.contains('hidden') ? f.secO : f.sec, f.sec.classList.contains('hidden') ? 'Please type your section.' : 'Please choose your section.');
+    if(s.ask_meal && !meal) bad('fld-meal', document.querySelector('.meal-btn'));
     if(pad.isEmpty()) bad('fld-sig', $('#sig-box'));
     if(firstBad){ firstBad.scrollIntoView({behavior:'smooth', block:'center'}); if(firstBad.focus && firstBad.tagName !== 'DIV' && !firstBad.classList.contains('day-btn')) setTimeout(() => firstBad.focus({preventScroll:true}), 300); }
     return !firstBad;
@@ -675,7 +703,7 @@ function renderForm(s, depts){
     btn.innerHTML = '<span class="spinner"></span> Recording…';
     try{
       const sig = pad.toTrimmedPNG();
-      const r = await rpc('public_submit_attendance', {p_session:s.id, p_emp_id:v.id, p_day:day, p_full_name:v.name, p_position:v.pos, p_department:v.dept, p_section:v.sec, p_signature:sig}, {retries:3, timeout:20000});
+      const r = await rpc('public_submit_attendance', {p_session:s.id, p_emp_id:v.id, p_day:day, p_full_name:v.name, p_position:v.pos, p_department:v.dept, p_section:v.sec, p_signature:sig, p_meal: s.ask_meal ? meal : null}, {retries:3, timeout:20000});
       if(r.status === 'ok' || r.status === 'duplicate'){ try{ sessionStorage.removeItem(draftKey); }catch(e){} }
       if(r.status === 'ok') return renderThanks(s, r);
       if(r.status === 'duplicate') return renderDuplicate(s, r);
@@ -879,6 +907,7 @@ async function renderDashboard(){
               <select class="select" id="pdm" aria-label="Minutes"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option></select>
             </div><div class="err-msg">Please enter a duration between 15 minutes and 24 hours.</div></div>
           <div class="field"><label for="pv">Venue <span class="hint">(optional)</span></label><input class="input" id="pv" maxlength="120"></div>
+          <label class="switch" for="pm"><input type="checkbox" id="pm"><div><b>Ask for meal preference</b><span>Participants choose Veg or Non-Veg when they sign in.</span></div></label>
           <button class="btn btn-primary btn-block" id="cbtn">Create session &amp; QR code</button>
         </form>
       </section>
@@ -892,7 +921,7 @@ async function renderDashboard(){
   $('#cf').onsubmit = async e => {
     e.preventDefault();
     const durMin = (Number($('#pdh').value) || 0) * 60 + Number($('#pdm').value);
-    const v = {n:$('#pn').value.trim(), d:$('#pd').value, f:$('#pf').value.trim(), t:$('#pt').value, e:$('#pe').value, ven:$('#pv').value.trim(), days:Number($('#pnd').value), dur:durMin};
+    const v = {n:$('#pn').value.trim(), d:$('#pd').value, f:$('#pf').value.trim(), t:$('#pt').value, e:$('#pe').value, ven:$('#pv').value.trim(), days:Number($('#pnd').value), dur:durMin, meal:$('#pm').checked};
     let ok = true;
     const mark = (id, good) => { const el = document.getElementById(id); el.classList.toggle('has-error', !good); el.querySelectorAll('.input').forEach(x => x.classList.toggle('invalid', !good)); if(!good) ok = false; };
     mark('c-name', v.n); mark('c-date', v.d); mark('c-fac', v.f);
@@ -901,7 +930,7 @@ async function renderDashboard(){
     if(!ok) return;
     const b = $('#cbtn'); b.disabled = true; b.innerHTML = '<span class="spinner"></span> Creating…';
     try{
-      const s = await Admin.call('admin_create_session', {p_program_name:v.n, p_program_date:v.d, p_facilitator:v.f, p_num_days:v.days, p_start_time:v.t || null, p_end_time:v.e || null, p_duration_minutes:v.dur || null, p_venue:v.ven || null});
+      const s = await Admin.call('admin_create_session', {p_program_name:v.n, p_program_date:v.d, p_facilitator:v.f, p_num_days:v.days, p_start_time:v.t || null, p_end_time:v.e || null, p_duration_minutes:v.dur || null, p_venue:v.ven || null, p_ask_meal:v.meal});
       toast('Session created'); go('#/admin/s/' + s.id); return;
     }catch(err){ if(err.status !== 401) toast('Could not create the session. Please try again.', true); }
     b.disabled = false; b.innerHTML = 'Create session &amp; QR code';
@@ -934,7 +963,7 @@ async function renderDashboard(){
       <div class="s-item" data-id="${esc(s.id)}">
         <div>
           <button class="s-title" data-act="view">${esc(s.program_name)}</button>
-          <div class="s-meta"><span>${esc(dateRangeShort(s))}${nDays(s) > 1 ? ` · <span class="daytag">${nDays(s)} days</span>` : ''}</span>${timesLine(s) ? `<span>${esc(timesLine(s))}</span>` : ''}<span>${esc(s.facilitator)}</span>${s.venue ? `<span>${esc(s.venue)}</span>` : ''}<span class="pill ${s.is_open ? 'open' : 'closed'}">${s.is_open ? 'Open' : 'Closed'}</span></div>
+          <div class="s-meta"><span>${esc(dateRangeShort(s))}${nDays(s) > 1 ? ` · <span class="daytag">${nDays(s)} days</span>` : ''}${s.ask_meal ? ` · <span class="daytag">Meal pref.</span>` : ''}</span>${timesLine(s) ? `<span>${esc(timesLine(s))}</span>` : ''}<span>${esc(s.facilitator)}</span>${s.venue ? `<span>${esc(s.venue)}</span>` : ''}<span class="pill ${s.is_open ? 'open' : 'closed'}">${s.is_open ? 'Open' : 'Closed'}</span></div>
         </div>
         <div class="count">${Number(s.attendees)}<small>Attendees</small></div>
         <div class="s-actions" style="grid-column:1/-1">
@@ -1008,7 +1037,7 @@ async function renderSessionDetail(id){
         <div class="eyebrow">${multi ? nDays(s) + '-day programme' : 'Training session'}</div>
         <h1>${esc(s.program_name)}</h1>
         <div class="meta">${metaBits(s)}</div>
-        <div class="toolbar" style="margin-top:16px"><span id="st-pill"></span><button class="btn btn-ghost btn-sm" id="tg"></button><button class="btn btn-danger btn-sm" id="dl">Delete session</button></div>
+        <div class="toolbar" style="margin-top:16px"><span id="st-pill"></span><button class="btn btn-ghost btn-sm" id="tg"></button><button class="btn btn-ghost btn-sm" id="mt"></button><button class="btn btn-danger btn-sm" id="dl">Delete session</button></div>
       </div>
       <div class="big-count" aria-live="polite"><b id="cnt">${rows.length}</b><span><i class="live-dot"></i><span id="cnt-l">Present</span></span></div>
     </div>
@@ -1030,8 +1059,9 @@ async function renderSessionDetail(id){
           <div class="toolbar"><button class="btn btn-primary btn-sm" id="rp">Download PDF</button><button class="btn btn-ghost btn-sm" id="rx">Download Excel</button></div></div>
         <div class="panel-b">
           ${multi ? '<div class="tabs" id="tabs" role="tablist" aria-label="Filter by day"></div>' : ''}
+          <div class="meal-sum hidden" id="meal-sum" aria-live="polite" style="margin:0 0 12px"></div>
           <input class="input search" id="q" type="search" placeholder="Search name, ID, department…" aria-label="Search attendees">
-          <div class="table-wrap" style="margin-top:14px"><table class="att"><thead><tr><th>#</th>${multi ? '<th>Day</th>' : ''}<th>Employee ID</th><th>Name</th><th>Position</th><th>Department</th><th>Section</th><th>Time</th><th>Signature</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+          <div class="table-wrap" style="margin-top:14px"><table class="att"><thead><tr><th>#</th>${multi ? '<th>Day</th>' : ''}<th>Employee ID</th><th>Name</th><th>Position</th><th>Department</th><th>Section</th><th class="meal-col">Meal</th><th>Time</th><th>Signature</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="tb"></tbody></table></div>
           <div class="empty hidden" id="emp">No one has signed in yet. Display the QR code at the room entrance.</div>
         </div>
       </section>
@@ -1044,6 +1074,15 @@ async function renderSessionDetail(id){
   }
   paintStatus();
   $('#tg').onclick = async () => { if(await toggleOpen(s, $('#tg'))) paintStatus(); };
+  const showMeal = () => s.ask_meal || rows.some(r => r.meal_pref);
+  function paintMealBtn(){ $('#mt').textContent = s.ask_meal ? 'Meal preference: On' : 'Meal preference: Off'; $('#mt').setAttribute('aria-pressed', String(!!s.ask_meal)); }
+  paintMealBtn();
+  $('#mt').onclick = async () => {
+    const to = !s.ask_meal;
+    if(!to && !(await confirmBox({title:'Stop asking for meal preference?', text:'New sign-ins will no longer be asked Veg or Non-Veg. Choices already recorded are kept in the list and reports.', ok:'Turn off', danger:false}))) return;
+    try{ await withBusy($('#mt'), () => Admin.call('admin_set_session_meal', {p_session:s.id, p_ask:to})); s.ask_meal = to; paintMealBtn(); paint(); toast(to ? 'Participants will now be asked for their meal preference' : 'Meal preference question turned off'); }
+    catch(e){ if(e.status !== 401) toast('Could not update the session.', true); }
+  };
   $('#dl').onclick = async () => { s.attendees = rows.length; if(await deleteSession(s)) go('#/admin'); };
 
   // QR
@@ -1072,6 +1111,11 @@ async function renderSessionDetail(id){
   function paint(newIds = new Set()){
     paintTabs();
     const scoped = rows.filter(r => !dayF || r.day_no === dayF);
+    const meals = showMeal();
+    document.querySelectorAll('.meal-col').forEach(th => th.classList.toggle('hidden', !meals));
+    const veg = scoped.filter(r => r.meal_pref === 'Veg').length, nonveg = scoped.filter(r => r.meal_pref === 'Non-Veg').length, none = scoped.length - veg - nonveg;
+    $('#meal-sum').classList.toggle('hidden', !meals);
+    $('#meal-sum').innerHTML = meals ? `<span class="meal-chip veg">Veg: ${veg}</span><span class="meal-chip">Non-Veg: ${nonveg}</span>${none ? `<span class="meal-chip">Not stated: ${none}</span>` : ''}` : '';
     $('#cnt').textContent = scoped.length;
     $('#cnt-l').textContent = !multi ? 'Present' : dayF ? 'Present · Day ' + dayF : 'Sign-ins · all days';
     $('#rp').textContent = multi ? (dayF ? `PDF · Day ${dayF}` : 'PDF · All days') : 'Download PDF';
@@ -1083,11 +1127,11 @@ async function renderSessionDetail(id){
     $('#tb').innerHTML = list.map(r => `<tr data-id="${esc(r.id)}" class="${newIds.has(r.id) ? 'new' : ''}">
       <td class="muted">${r.n}</td>${multi ? `<td><span class="daytag">Day ${Number(r.day_no)}</span></td>` : ''}
       <td><strong>${esc(r.emp_id)}</strong>${r.in_active_list ? '' : '<br><span class="flag" title="This ID is not in the Ciel Active list">Not in Ciel Active list</span>'}</td>
-      <td>${esc(r.full_name)}</td><td>${esc(r.position)}</td><td>${esc(r.department)}</td><td>${esc(r.section)}</td>
+      <td>${esc(r.full_name)}</td><td>${esc(r.position)}</td><td>${esc(r.department)}</td><td>${esc(r.section)}</td>${meals ? `<td style="white-space:nowrap">${r.meal_pref ? esc(r.meal_pref) : '<span class="muted">–</span>'}</td>` : ''}
       <td class="muted" style="white-space:nowrap">${esc(fmtTime(r.signed_at))}</td>
       <td>${SIG_CACHE.has(r.id) ? `<img class="sig-thumb" alt="Signature of ${esc(r.full_name)}" src="${esc(SIG_CACHE.get(r.id))}">` : '<span class="muted small">…</span>'}</td>
       <td><button class="x-btn" data-del="${esc(r.id)}" aria-label="Remove ${esc(r.full_name)}">${ICON.x}</button></td></tr>`).join('');
- if(term && !list.length) $('#tb').innerHTML = `<tr><td colspan="${multi ? 10 : 9}" class="muted" style="text-align:center;padding:24px">No matches for “${esc(q.value)}”.</td></tr>`;
+ if(term && !list.length) $('#tb').innerHTML = `<tr><td colspan="${9 + (multi ? 1 : 0) + (meals ? 1 : 0)}" class="muted" style="text-align:center;padding:24px">No matches for “${esc(q.value)}”.</td></tr>`;
   }
   q.oninput = () => paint();
   $('#tb').addEventListener('click', async e => {
@@ -1111,6 +1155,7 @@ async function renderSessionDetail(id){
       const changed = newIds.size || d.rows.length !== rows.length || d.session.is_open !== s.is_open;
       rows = d.rows; known = new Set(rows.map(r => r.id));
       if(d.session.is_open !== s.is_open){ s.is_open = d.session.is_open; paintStatus(); }
+      if(d.session.ask_meal !== s.ask_meal){ s.ask_meal = d.session.ask_meal; paintMealBtn(); paint(); }
       if(changed){ paint(newIds); if(newIds.size){ await fetchSignatures([...newIds]); if(alive) paint(); } }
     }catch(e){}
   }
@@ -1164,6 +1209,7 @@ async function getReportData(sessionId, day = 0){
     return {...r, n:i + 1, sig, sw:w, sh:h};
   }));
   const people = new Set(rows.map(r => r.emp_id)).size;
+  const showMeal = !!s.ask_meal || rows.some(r => r.meal_pref);
   const info = [
     ['Program Name', s.program_name],
     ['Facilitator', s.facilitator],
@@ -1172,9 +1218,10 @@ async function getReportData(sessionId, day = 0){
     ['Time', timeRange(s) || '–'],
     ['Training Duration', s.duration_minutes ? fmtDur(s.duration_minutes) + (multi ? ' per day' : '') : '–'],
     ['Total Attendees', multi && !day ? `${people} people  ·  ${rows.length} sign-ins across ${nDays(s)} days` : String(rows.length)],
+    ...(showMeal ? [['Meal Preference', `Veg: ${rows.filter(r => r.meal_pref === 'Veg').length}  ·  Non-Veg: ${rows.filter(r => r.meal_pref === 'Non-Veg').length}` + (rows.some(r => !r.meal_pref) ? `  ·  Not stated: ${rows.filter(r => !r.meal_pref).length}` : '')]] : []),
     ['Report generated', fmtDateTime(Date.now()) + ' (GST)'],
   ];
-  return {s, rows, day, showDay: multi && !day, info};
+  return {s, rows, day, showDay: multi && !day, showMeal, info};
 }
 async function downloadReport(sessionId, kind, day = 0){
   try{
@@ -1191,22 +1238,24 @@ async function downloadReport(sessionId, kind, day = 0){
 const reportName = (s, ext, day) => `Ciel_Attendance_${safeName(s.program_name)}${day ? '_Day' + day : ''}_${day ? dayDate(s, day) : s.program_date}.${ext}`;
 const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
 // shared column definition (PDF widths in mm; Excel widths come from auto-fit)
-function reportColumns(showDay){
+function reportColumns(showDay, showMeal){
+  const tight = showMeal;   // make room for the Meal column
   const c = [
     {h:'No.', w:11, v:r => r.n, center:true},
     ...(showDay ? [{h:'Day', w:14, v:r => 'Day ' + r.day_no, center:true}] : []),
     {h:'Employee ID', w:25, v:r => r.emp_id + (r.in_active_list ? '' : ' *'), id:true},
     {h:'Full Name', w:'auto', v:r => r.full_name},
-    {h:'Position', w:showDay ? 38 : 44, v:r => r.position},
-    {h:'Department', w:showDay ? 33 : 36, v:r => r.department},
-    {h:'Section', w:showDay ? 33 : 36, v:r => r.section},
+    {h:'Position', w:tight ? 36 : (showDay ? 38 : 44), v:r => r.position},
+    {h:'Department', w:tight ? 31 : (showDay ? 33 : 36), v:r => r.department},
+    {h:'Section', w:tight ? 31 : (showDay ? 33 : 36), v:r => r.section},
+    ...(showMeal ? [{h:'Meal', w:17, v:r => r.meal_pref || '–', center:true}] : []),
     {h:'Time Signed', w:32, v:r => fmtDateTime(r.signed_at)},
     {h:'Signature', w:40, v:() => '', sig:true},
   ];
   return c;
 }
 
-async function buildPDF({s, rows, day, showDay, info}){
+async function buildPDF({s, rows, day, showDay, showMeal, info}){
   const {jsPDF} = window.jspdf;
   const doc = new jsPDF({orientation:'landscape', unit:'mm', format:'a4', compress:true});
   const W = 297, H = 210, M = 12;
@@ -1229,7 +1278,7 @@ async function buildPDF({s, rows, day, showDay, info}){
     doc.setFont('helvetica', 'normal'); doc.setTextColor(...INK);
     doc.text(doc.splitTextToSize(String(v), 100)[0], x + 38, yy);
   });
-  const cols = reportColumns(showDay);
+  const cols = reportColumns(showDay, showMeal);
   const idIdx = cols.findIndex(c => c.id), sigIdx = cols.findIndex(c => c.sig);
   const flagged = rows.some(r => !r.in_active_list);
   doc.autoTable({
@@ -1271,11 +1320,11 @@ async function buildPDF({s, rows, day, showDay, info}){
   doc.save(reportName(s, 'pdf', day));
 }
 
-async function buildXLSX({s, rows, day, showDay, info}){
+async function buildXLSX({s, rows, day, showDay, showMeal, info}){
   const wb = new ExcelJS.Workbook(); wb.creator = `${HOTEL} – ${DEPT}`; wb.created = new Date();
   const ws = wb.addWorksheet(day ? `Day ${day}` : 'Attendance', {views:[{showGridLines:false}]});
   const NAVY = 'FF124769', INK = 'FF00030C', GOLD = 'FFEEAE5E', ZEBRA = 'FFFBF6EE', LINE = 'FFE3DED4', WARN = 'FFB9772A';
-  const cols = reportColumns(showDay), NC = cols.length;
+  const cols = reportColumns(showDay, showMeal), NC = cols.length;
   const idCol = cols.findIndex(c => c.id) + 1, sigCol0 = cols.findIndex(c => c.sig);   // 1-based id, 0-based signature
   const infoRows = Math.ceil(info.length / 2), HEAD_ROW = 6 + infoRows + 1;
   // title block
