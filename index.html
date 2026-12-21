@@ -60,7 +60,7 @@ const CONFIG = {
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0;line-height:1.15}
 a{color:var(--glass)}
 .hidden{display:none!important}
@@ -151,6 +151,56 @@ a{color:var(--glass)}
 .meal-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .meal-chip{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .meal-chip.veg{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.fb-intro{margin:0 0 18px;font-size:14px;color:var(--muted)}
+.fb-q{padding:14px 0 4px;border-top:1px solid var(--line);margin-bottom:6px}
+.fb-q:first-of-type{border-top:none;padding-top:0}
+.card-body .field label.fb-label{display:flex;gap:10px;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:8px}
+.fb-label .hint{font-weight:400}
+.fb-label{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px;display:flex;gap:10px}
+.fb-n{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600;margin-right:8px}
+.fb-label .fb-n{margin-right:0}
+@media (prefers-color-scheme:dark){.fb-n{background:var(--gold);color:var(--ink)}}
+.stars{display:flex;gap:4px;margin-left:30px}
+.star{width:50px;height:50px;padding:5px;border:none;background:none;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.star svg{width:100%;height:100%;fill:none;stroke:#C9C1B2;stroke-width:1.4;stroke-linejoin:round;transition:fill .12s,stroke .12s}
+.star.on svg{fill:var(--gold);stroke:var(--gold-deep)}
+.star:active{transform:scale(.92)}
+@media (max-width:360px){.star{width:44px;height:44px}.stars{margin-left:0}}
+.star-label{margin:2px 0 0 30px;font-size:12.5px;color:var(--muted);min-height:18px}
+.star-label.set{color:var(--gold-deep);font-weight:600}
+@media (prefers-color-scheme:dark){.star-label.set{color:var(--gold)}}
+.fb-q .err-msg{margin-left:30px}
+textarea.input{min-height:92px;resize:vertical;line-height:1.45}
+.view-switch{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:20px}
+.view-switch button{min-height:42px;padding:0 18px;border:none;border-radius:10px;background:none;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+.view-switch button[aria-selected="true"]{background:var(--ink);color:#fff}
+@media (prefers-color-scheme:dark){.view-switch button[aria-selected="true"]{background:var(--gold);color:var(--ink)}}
+.fb-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media (max-width:640px){.fb-kpis{grid-template-columns:1fr}}
+.fb-kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fb-kpi b{display:block;font-family:var(--serif);font-size:34px;line-height:1;font-weight:600}
+.fb-kpi b small{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:500}
+.fb-kpi span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.stars-static{position:relative;display:inline-block;height:var(--sz);margin-top:6px;line-height:0}
+.stars-static span{display:flex;gap:2px;white-space:nowrap;overflow:hidden}
+.stars-static .s-fg{position:absolute;inset:0 auto 0 0}
+.stars-static svg{width:var(--sz);height:var(--sz);flex:none}
+.stars-static .s-bg svg{fill:var(--line)}
+.stars-static .s-fg svg{fill:var(--gold)}
+.fb-bars{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.fb-bar-l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.fb-bar-l b{font-family:var(--serif);font-size:18px}
+.fb-track{height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.fb-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-deep));border-radius:999px}
+.fb-dist{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted);margin-top:5px}
+.fb-fav{margin-left:auto;font-weight:600}
+.fb-comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.fb-comments{grid-template-columns:1fr}}
+.fb-comments h3{font-size:20px;margin-bottom:10px}
+.fb-c{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.fb-c p{margin:0 0 4px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-c-m{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
+.fb-c-m .link-btn{min-height:30px;font-size:12px;color:var(--err)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tab{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -417,9 +467,10 @@ function route(){
   const parts = h.split('/').filter(Boolean);
   if(!configured()) return renderSetup();
   if(parts[0] === 'session' && parts[1]) return renderParticipant(parts[1]);
+  if(parts[0] === 'feedback' && parts[1]) return renderFeedback(parts[1]);
   if(parts[0] === 'admin'){
     if(!Admin.token()) return renderLogin();
-    if(parts[1] === 's' && parts[2]) return renderSessionDetail(parts[2]);
+    if(parts[1] === 's' && parts[2]) return renderSessionDetail(parts[2], parts[3] === 'feedback' ? 'feedback' : 'attendance');
     return renderDashboard();
   }
   return renderHome();
@@ -963,11 +1014,12 @@ async function renderDashboard(){
       <div class="s-item" data-id="${esc(s.id)}">
         <div>
           <button class="s-title" data-act="view">${esc(s.program_name)}</button>
-          <div class="s-meta"><span>${esc(dateRangeShort(s))}${nDays(s) > 1 ? ` · <span class="daytag">${nDays(s)} days</span>` : ''}${s.ask_meal ? ` · <span class="daytag">Meal pref.</span>` : ''}</span>${timesLine(s) ? `<span>${esc(timesLine(s))}</span>` : ''}<span>${esc(s.facilitator)}</span>${s.venue ? `<span>${esc(s.venue)}</span>` : ''}<span class="pill ${s.is_open ? 'open' : 'closed'}">${s.is_open ? 'Open' : 'Closed'}</span></div>
+          <div class="s-meta"><span>${esc(dateRangeShort(s))}${nDays(s) > 1 ? ` · <span class="daytag">${nDays(s)} days</span>` : ''}${s.ask_meal ? ` · <span class="daytag">Meal pref.</span>` : ''}${Number(s.feedback_count) ? ` · <span class="daytag">Feedback ${Number(s.feedback_count)} · ★ ${Number(s.feedback_overall).toFixed(1)}</span>` : ''}</span>${timesLine(s) ? `<span>${esc(timesLine(s))}</span>` : ''}<span>${esc(s.facilitator)}</span>${s.venue ? `<span>${esc(s.venue)}</span>` : ''}<span class="pill ${s.is_open ? 'open' : 'closed'}">${s.is_open ? 'Open' : 'Closed'}</span></div>
         </div>
         <div class="count">${Number(s.attendees)}<small>Attendees</small></div>
         <div class="s-actions" style="grid-column:1/-1">
           <button class="btn btn-ghost btn-sm" data-act="view">View &amp; QR</button>
+          <button class="btn btn-ghost btn-sm" data-act="feedback">Feedback</button>
           <button class="btn btn-ghost btn-sm" data-act="toggle">${s.is_open ? 'Close attendance' : 'Reopen attendance'}</button>
           <button class="btn btn-ghost btn-sm" data-act="pdf">PDF</button>
           <button class="btn btn-ghost btn-sm" data-act="xlsx">Excel</button>
@@ -981,6 +1033,7 @@ async function renderDashboard(){
     const s = b.closest('.s-item')._s;
     const act = b.dataset.act;
     if(act === 'view') return go('#/admin/s/' + s.id);
+    if(act === 'feedback') return go('#/admin/s/' + s.id + '/feedback');
     if(act === 'toggle'){ await toggleOpen(s, b); return load(); }
     if(act === 'del'){ if(await deleteSession(s)) load(); return; }
     if(act === 'pdf' || act === 'xlsx') return withBusy(b, () => downloadReport(s.id, act));
@@ -1000,7 +1053,7 @@ async function toggleOpen(s, btn){
   catch(e){ if(e.status !== 401) toast('Could not update the session.', true); return false; }
 }
 async function deleteSession(s){
-  if(!(await confirmBox({title:'Delete this session?', text:`“${s.program_name}” and all ${Number(s.attendees ?? 0)} attendance record(s) and signatures will be permanently deleted. Download the report first if you need it. This cannot be undone.`, ok:'Delete permanently'}))) return false;
+  if(!(await confirmBox({title:'Delete this session?', text:`“${s.program_name}” and all ${Number(s.attendees ?? 0)} attendance record(s), signatures and feedback will be permanently deleted. Download the report first if you need it. This cannot be undone.`, ok:'Delete permanently'}))) return false;
   try{ await Admin.call('admin_delete_session', {p_session:s.id}); toast('Session deleted'); return true; }
   catch(e){ if(e.status !== 401) toast('Could not delete the session.', true); return false; }
 }
@@ -1017,7 +1070,7 @@ async function fetchSignatures(ids){
 }
 function sessionLink(id){ return location.origin + location.pathname + '#/session/' + id; }
 
-async function renderSessionDetail(id){
+async function renderSessionDetail(id, view = 'attendance'){
   document.title = 'Session · Training Attendance';
   $('#app').innerHTML = `<div class="admin">${topbar()}<div class="wrap"><button class="back" id="bk">${ICON.back} All sessions</button><div id="dv"><div class="loading"><div class="spinner"></div>Loading…</div></div></div></div>`;
   bindTopbar(); $('#bk').onclick = () => go('#/admin');
@@ -1041,9 +1094,11 @@ async function renderSessionDetail(id){
       </div>
       <div class="big-count" aria-live="polite"><b id="cnt">${rows.length}</b><span><i class="live-dot"></i><span id="cnt-l">Present</span></span></div>
     </div>
-    <div class="grid-admin">
+    <div class="view-switch" role="tablist" aria-label="Session view"><button role="tab" data-view="attendance" aria-selected="${view === 'attendance'}">Attendance</button><button role="tab" data-view="feedback" aria-selected="${view === 'feedback'}" id="fb-tab">Feedback</button></div>
+    <div class="grid-admin grid-feedback ${view === 'feedback' ? '' : 'hidden'}" id="fb-view"></div>
+    <div class="grid-admin ${view === 'attendance' ? '' : 'hidden'}" id="att-view">
       <section class="panel fade" aria-labelledby="qrh">
-        <div class="panel-h"><h2 id="qrh">QR code</h2></div>
+        <div class="panel-h"><h2 id="qrh">Attendance QR</h2></div>
         <div class="panel-b">
           <div class="qr-box"><canvas id="qr" width="10" height="10" aria-label="QR code for the attendance form"></canvas></div>
           <div class="link-row"><input class="input" id="lnk" readonly value="${esc(link)}" aria-label="Attendance link"><button class="btn btn-ghost btn-sm" id="cp">Copy</button></div>
@@ -1066,6 +1121,18 @@ async function renderSessionDetail(id){
         </div>
       </section>
     </div>`;
+
+  // attendance / feedback views
+  const fbAdmin = mountFeedbackAdmin(s, $('#fb-view'), d => { $('#fb-tab').textContent = d.rows.length ? `Feedback (${d.rows.length})` : 'Feedback'; });
+  onLeave(() => fbAdmin.stop());
+  document.querySelector('.view-switch').addEventListener('click', e => {
+    const b = e.target.closest('[data-view]'); if(!b) return;
+    const v = b.dataset.view;
+    document.querySelectorAll('.view-switch [data-view]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $('#att-view').classList.toggle('hidden', v !== 'attendance'); $('#fb-view').classList.toggle('hidden', v !== 'feedback');
+    history.replaceState(null, '', '#/admin/s/' + s.id + (v === 'feedback' ? '/feedback' : ''));
+    if(v === 'feedback') fbAdmin.refresh();
+  });
 
   // status controls
   function paintStatus(){
@@ -1174,18 +1241,20 @@ function drawQR(canvas, text, scale){
   return canvas;
 }
 
-function printPoster(s, link){
+function printPoster(s, link, kind = 'attendance'){
+  const fbk = kind === 'feedback';
   const c = document.createElement('canvas'); drawQR(c, link, 20);
   const meta = [dateRange(s), timesLine(s), s.venue].filter(Boolean).map(esc).join('  ·  ');
   $('#print-area').innerHTML = `<div class="poster">
     <div class="band"></div>
     <img class="lock" src="${ASSETS.lockup}" alt="Ciel Dubai Marina, Vignette Collection by IHG">
-    <div class="eb">${nDays(s) > 1 ? nDays(s) + '-day programme · Training Attendance' : 'Training Attendance'}</div>
+    <div class="eb">${fbk ? 'Training Feedback' : (nDays(s) > 1 ? nDays(s) + '-day programme · Training Attendance' : 'Training Attendance')}</div>
     <h1>${esc(s.program_name)}</h1>
     <div class="pm">${meta}</div>
     <div class="pm" style="margin-top:2mm">Facilitator: ${esc(s.facilitator)}</div>
     <img class="qr" src="${c.toDataURL('image/png')}" alt="QR code">
-    <div class="ins">Scan with your phone camera to record your attendance${nDays(s) > 1 ? ' – every day' : ''}</div>
+    <div class="ins">${fbk ? 'Scan with your phone camera to share your feedback – it takes about a minute' : 'Scan with your phone camera to record your attendance' + (nDays(s) > 1 ? ' – every day' : '')}</div>
+    ${fbk ? '<div class="url" style="font-size:10pt;margin-top:2mm">Anonymous · 5 quick star ratings and 2 optional comments</div>' : ''}
     <div class="url">${esc(link)}</div>
     <div class="pf">CIEL DUBAI MARINA  ·  TRAINING &amp; QUALITY DEPARTMENT</div></div>`;
   document.body.classList.add('printing');
@@ -1193,6 +1262,402 @@ function printPoster(s, link){
   window.addEventListener('afterprint', done);
   Promise.all([...document.querySelectorAll('#print-area img')].map(i => i.complete ? 1 : new Promise(r => i.onload = i.onerror = r)))
     .then(() => setTimeout(() => { window.print(); setTimeout(done, 1500); }, 150));
+}
+
+/* ====================================================== training feedback
+   One standard form for every Ciel in-house training session.
+   Anonymous: no name or Employee ID is collected. */
+const FB_Q = [
+  {q:'Overall, how would you rate this training?',                          short:'Overall rating',      scale:'quality'},
+  {q:'The content was relevant to my role.',                                short:'Relevance to my role', scale:'agree'},
+  {q:'The facilitator explained the topic clearly and kept us engaged.',     short:'Facilitator',          scale:'agree'},
+  {q:'The session was well organised (timing, venue and materials).',        short:'Organisation',         scale:'agree'},
+  {q:'I feel confident applying what I learned in my work.',                short:'Confidence to apply',  scale:'agree'},
+];
+const FB_TEXT = [
+  {key:'most_useful', q:'What was the most useful thing you learned?', short:'Most useful'},
+  {key:'improvement', q:'What could we do better next time?',          short:'Suggestions for improvement'},
+];
+const FB_SCALE = {
+  quality:['Poor', 'Fair', 'Good', 'Very good', 'Excellent'],
+  agree:['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'],
+};
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+function feedbackLink(id){ return location.origin + location.pathname + '#/feedback/' + id; }
+const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+const fmtAvg = n => n ? n.toFixed(1) : '–';
+function fbStats(rows){
+  const per = FB_Q.map((_, i) => {
+    const v = rows.map(r => Number(r.q[i])).filter(Boolean);
+    const dist = [1, 2, 3, 4, 5].map(k => v.filter(x => x === k).length);
+    return {avg: avg(v), n: v.length, dist, fav: v.length ? v.filter(x => x >= 4).length / v.length : 0};
+  });
+  const all = rows.flatMap(r => r.q.map(Number));
+  return {per, overall: per[0].avg, mean: avg(all), n: rows.length};
+}
+function starsStatic(value, size = 18){
+  const pct = Math.max(0, Math.min(100, (value / 5) * 100));
+  return `<span class="stars-static" style="--sz:${size}px" aria-label="${fmtAvg(value)} out of 5"><span class="s-bg">${STAR.repeat(5)}</span><span class="s-fg" style="width:${pct}%">${STAR.repeat(5)}</span></span>`;
+}
+
+/* ---------------- participant form */
+function fbToken(sid){
+  const k = 'ciel_fb_token_' + sid;
+  try{ let t = localStorage.getItem(k); if(!t){ t = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem(k, t); } return t; }
+  catch(e){ return [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); }
+}
+const fbDoneKey = sid => 'ciel_fb_done_' + sid;
+async function renderFeedback(id){
+  document.title = 'Training Feedback · Ciel Dubai Marina';
+  $('#app').innerHTML = photoShell(`<main class="card"><div class="loading"><div class="spinner"></div>Loading…</div></main>`);
+  if(!UUID_RE.test(id)) return renderInvalidLink();
+  let s;
+  try{ [s, DEPTS_CACHE] = await Promise.all([rpc('public_get_session', {p_session:id}, {retries:2}), DEPTS_CACHE || rpc('public_get_departments', {}, {retries:2})]); }
+  catch(e){
+    $('#app').innerHTML = statusCard(ICON.info, 'Connection problem', 'We could not reach the feedback system. Please check your Wi-Fi or mobile data and try again.',
+      `<div style="margin-top:22px"><button class="btn btn-primary" onclick="route()">Try again</button></div>`);
+    return;
+  }
+  if(!s) return renderInvalidLink();
+  let done = false; try{ done = localStorage.getItem(fbDoneKey(s.id)) === '1'; }catch(e){}
+  if(done) return renderFeedbackThanks(s, true);
+  if(!s.feedback_open) return void ($('#app').innerHTML = statusCard(ICON.lock, 'Feedback is closed', `Feedback for <strong>${esc(s.program_name)}</strong> is no longer being collected. Thank you for your interest.`));
+  const depts = DEPTS_CACHE || [];
+  $('#app').innerHTML = photoShell(`
+  <main class="card fade">
+    <div class="session-head"><div class="eyebrow">Training Feedback</div><h1>${esc(s.program_name)}</h1><div class="meta">${metaBits(s)}</div></div>
+    <form class="card-body" id="ff" novalidate autocomplete="off">
+      <p class="fb-intro">Takes about a minute. Your answers are <strong>anonymous</strong> and help us improve every training.</p>
+      <div id="fb-banner" aria-live="assertive"></div>
+      ${FB_Q.map((x, i) => `
+      <div class="field fb-q" id="fq${i}">
+        <div class="fb-label" id="fql${i}"><span class="fb-n">${i + 1}</span>${esc(x.q)}</div>
+        <div class="stars" role="radiogroup" aria-labelledby="fql${i}">
+          ${[1, 2, 3, 4, 5].map(v => `<button type="button" class="star" role="radio" aria-checked="false" data-q="${i}" data-v="${v}" aria-label="${v} out of 5 – ${esc(FB_SCALE[x.scale][v - 1])}">${STAR}</button>`).join('')}
+        </div>
+        <div class="star-label" id="fsl${i}">${x.scale === 'agree' ? '1 = Strongly disagree · 5 = Strongly agree' : '1 = Poor · 5 = Excellent'}</div>
+        <div class="err-msg">Please choose a rating.</div>
+      </div>`).join('')}
+      ${FB_TEXT.map((t, i) => `
+      <div class="field">
+        <label for="ft${i}" class="fb-label"><span class="fb-n">${FB_Q.length + i + 1}</span><span>${esc(t.q)} <span class="hint">(optional)</span></span></label>
+        <textarea class="input fb-text" id="ft${i}" maxlength="1000" rows="3" style="margin-left:0"></textarea>
+      </div>`).join('')}
+      <div class="field">
+        <label for="fdep">Your department <span class="hint">(optional)</span></label>
+        <select class="select" id="fdep"><option value="">Prefer not to say</option>${depts.map(d => `<option>${esc(d.department)}</option>`).join('')}</select>
+      </div>
+      <button class="btn btn-primary btn-block" id="fsubmit" type="submit">Submit feedback</button>
+      <p class="privacy">Anonymous: we do not record your name or Employee ID.</p>
+    </form>
+  </main>`);
+  const ratings = [0, 0, 0, 0, 0];
+  const draftKey = 'ciel_fb_draft_' + s.id;
+  function paintStars(i, hover = 0){
+    const v = hover || ratings[i];
+    document.querySelectorAll(`.star[data-q="${i}"]`).forEach(b => {
+      const n = Number(b.dataset.v);
+      b.classList.toggle('on', n <= v); b.setAttribute('aria-checked', String(n === ratings[i]));
+    });
+    const x = FB_Q[i];
+    $('#fsl' + i).textContent = v ? `${v} – ${FB_SCALE[x.scale][v - 1]}` : (x.scale === 'agree' ? '1 = Strongly disagree · 5 = Strongly agree' : '1 = Poor · 5 = Excellent');
+    $('#fsl' + i).classList.toggle('set', !!v);
+  }
+  function saveDraft(){ try{ sessionStorage.setItem(draftKey, JSON.stringify({ratings, t0:$('#ft0').value, t1:$('#ft1').value, dep:$('#fdep').value})); }catch(e){} }
+  document.querySelectorAll('.star').forEach(b => {
+    const i = Number(b.dataset.q), v = Number(b.dataset.v);
+    b.addEventListener('click', () => { ratings[i] = v; paintStars(i); $('#fq' + i).classList.remove('has-error'); saveDraft(); });
+    b.addEventListener('mouseenter', () => paintStars(i, v));
+    b.addEventListener('mouseleave', () => paintStars(i));
+  });
+  ['#ft0', '#ft1', '#fdep'].forEach(sel => $(sel).addEventListener('input', saveDraft));
+  try{
+    const d = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
+    if(d){ (d.ratings || []).forEach((v, i) => { ratings[i] = Number(v) || 0; paintStars(i); }); $('#ft0').value = d.t0 || ''; $('#ft1').value = d.t1 || ''; $('#fdep').value = d.dep || ''; }
+  }catch(e){}
+  let sending = false;
+  $('#ff').addEventListener('submit', async ev => {
+    ev.preventDefault(); if(sending) return;
+    $('#fb-banner').innerHTML = '';
+    const missing = ratings.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    missing.forEach(i => $('#fq' + i).classList.add('has-error'));
+    if(missing.length){ $('#fq' + missing[0]).scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    const btn = $('#fsubmit'); sending = true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending…';
+    try{
+      const r = await rpc('public_submit_feedback', {p_session:s.id, p_ratings:ratings, p_most_useful:$('#ft0').value.trim() || null, p_improvement:$('#ft1').value.trim() || null, p_department:$('#fdep').value || null, p_client_token:fbToken(s.id)}, {retries:3, timeout:20000});
+      if(r.status === 'ok' || r.status === 'duplicate'){
+        try{ localStorage.setItem(fbDoneKey(s.id), '1'); sessionStorage.removeItem(draftKey); }catch(e){}
+        return renderFeedbackThanks(s, r.status === 'duplicate');
+      }
+      if(r.status === 'closed') return void ($('#app').innerHTML = statusCard(ICON.lock, 'Feedback is closed', `Feedback for <strong>${esc(s.program_name)}</strong> is no longer being collected.`));
+      if(r.status === 'not_found') return renderInvalidLink();
+      $('#fb-banner').innerHTML = `<div class="banner err">Some answers could not be accepted. Please check each question and try again.</div>`;
+    }catch(e){
+      saveDraft();
+      $('#fb-banner').innerHTML = `<div class="banner err"><strong>Not sent yet.</strong> We couldn't reach the server – your answers are still here. Check your connection and tap Submit again.</div>`;
+      $('#fb-banner').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    sending = false; btn.disabled = false; btn.textContent = 'Submit feedback';
+  });
+}
+function renderFeedbackThanks(s, already){
+  $('#app').innerHTML = statusCard(
+    `<svg class="check" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="40"/><path d="M27 45l12 12 23-25"/></svg>`,
+    already ? 'Feedback already received' : 'Thank you',
+    already ? `Your feedback for <strong>${esc(s.program_name)}</strong> was already received from this phone. Thank you!`
+            : `Your feedback for <strong>${esc(s.program_name)}</strong> has been received. It helps us make every training better.`);
+  const si = $('.status-icon'); if(si) si.style.background = 'none';
+}
+
+/* ---------------- admin: feedback view inside the session page */
+function mountFeedbackAdmin(s, host, onData){
+  const link = feedbackLink(s.id);
+  host.innerHTML = `
+    <section class="panel fade" aria-labelledby="fqh">
+      <div class="panel-h"><h2 id="fqh">Feedback QR</h2></div>
+      <div class="panel-b">
+        <div class="toolbar" style="margin-bottom:12px"><span id="fst"></span><button class="btn btn-ghost btn-sm" id="ftg"></button></div>
+        <div class="qr-box"><canvas id="fqr" width="10" height="10" aria-label="QR code for the feedback form"></canvas></div>
+        <div class="link-row"><input class="input" id="flnk" readonly value="${esc(link)}" aria-label="Feedback link"><button class="btn btn-ghost btn-sm" id="fcp">Copy</button></div>
+        <div class="stack">
+          <button class="btn btn-gold" id="fdq">Download feedback QR (PNG)</button>
+          <button class="btn btn-ghost" id="fpq">Print feedback poster (A4)</button>
+          <a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener">Open feedback form</a>
+        </div>
+      </div>
+    </section>
+    <section class="panel fade" aria-labelledby="frh">
+      <div class="panel-h"><h2 id="frh">Feedback results</h2>
+        <div class="toolbar"><button class="btn btn-primary btn-sm" id="frp">Download PDF</button><button class="btn btn-ghost btn-sm" id="frx">Download Excel</button></div></div>
+      <div class="panel-b" id="fres"><div class="loading"><div class="spinner"></div>Loading feedback…</div></div>
+    </section>`;
+  let alive = true, data = null;
+  function paintStatus(){
+    $('#fst').innerHTML = `<span class="pill ${s.feedback_open ? 'open' : 'closed'}">${s.feedback_open ? 'Feedback open' : 'Feedback closed'}</span>`;
+    $('#ftg').textContent = s.feedback_open ? 'Close feedback' : 'Reopen feedback';
+  }
+  paintStatus();
+  $('#ftg').onclick = async () => {
+    const to = !s.feedback_open;
+    if(!to && !(await confirmBox({title:'Close feedback?', text:`No new feedback will be accepted for “${s.program_name}”. Responses already received are kept. You can reopen it at any time.`, ok:'Close feedback', danger:false}))) return;
+    try{ await withBusy($('#ftg'), () => Admin.call('admin_set_feedback_open', {p_session:s.id, p_open:to})); s.feedback_open = to; paintStatus(); toast(to ? 'Feedback reopened' : 'Feedback closed'); }
+    catch(e){ if(e.status !== 401) toast('Could not update the session.', true); }
+  };
+  loadScript(LIBS.qrcode).then(() => drawQR($('#fqr'), link, 10)).catch(() => { $('#fqr').parentElement.innerHTML = '<div class="empty">QR code could not be drawn. Please refresh the page.</div>'; });
+  $('#fcp').onclick = async () => { try{ await navigator.clipboard.writeText(link); toast('Feedback link copied'); }catch(e){ $('#flnk').select(); document.execCommand('copy'); toast('Feedback link copied'); } };
+  $('#fdq').onclick = async () => {
+    try{ await loadScript(LIBS.qrcode); }catch(e){ return toast('QR code tool could not load. Please refresh.', true); }
+    const c = document.createElement('canvas'); drawQR(c, link, 24);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `Ciel_Feedback_QR_${safeName(s.program_name)}_${s.program_date}.png`; a.click();
+  };
+  $('#fpq').onclick = async () => { try{ await loadScript(LIBS.qrcode); printPoster(s, link, 'feedback'); }catch(e){ toast('QR code tool could not load. Please refresh.', true); } };
+  $('#frp').onclick = () => withBusy($('#frp'), () => downloadFeedbackReport(s.id, 'pdf'));
+  $('#frx').onclick = () => withBusy($('#frx'), () => downloadFeedbackReport(s.id, 'xlsx'));
+
+  function paint(){
+    if(!data) return;
+    const rows = data.rows, st = fbStats(rows), att = Number(data.attendees) || 0;
+    if(!rows.length){ $('#fres').innerHTML = `<div class="empty">No feedback yet. Share the feedback QR code at the end of the session.</div>`; return; }
+    const rate = att ? Math.round(rows.length / att * 100) : null;
+    const comments = key => rows.filter(r => r[key]).slice().reverse();
+    $('#fres').innerHTML = `
+      <div class="fb-kpis">
+        <div class="fb-kpi"><b>${rows.length}</b><span>Responses${att ? ` · ${rate}% of ${att} attendee${att > 1 ? 's' : ''}` : ''}</span></div>
+        <div class="fb-kpi"><b>${fmtAvg(st.overall)}<small> / 5</small></b>${starsStatic(st.overall, 16)}<span>Overall rating</span></div>
+        <div class="fb-kpi"><b>${fmtAvg(st.mean)}<small> / 5</small></b>${starsStatic(st.mean, 16)}<span>Average of all questions</span></div>
+      </div>
+      <div class="fb-bars">${FB_Q.map((x, i) => `
+        <div class="fb-bar"><div class="fb-bar-l"><span>${i + 1}. ${esc(x.short)}</span><b>${fmtAvg(st.per[i].avg)}</b></div>
+          <div class="fb-track"><div class="fb-fill" style="width:${st.per[i].avg / 5 * 100}%"></div></div>
+          <div class="fb-dist">${[5, 4, 3, 2, 1].map(k => `<span>${k}★ ${st.per[i].dist[k - 1]}</span>`).join('')}<span class="fb-fav">${Math.round(st.per[i].fav * 100)}% rated 4–5</span></div></div>`).join('')}
+      </div>
+      <div class="fb-comments">${FB_TEXT.map(t => `
+        <div><h3>${esc(t.short)} <span class="muted small">(${comments(t.key).length})</span></h3>
+          ${comments(t.key).map(r => `<div class="fb-c"><p>${esc(r[t.key])}</p><div class="fb-c-m"><span>${esc(r.department || 'Department not given')} · ${esc(fmtDateTime(r.submitted_at))}</span><button class="link-btn fb-del" data-id="${esc(r.id)}" aria-label="Remove this response">Remove</button></div></div>`).join('') || '<p class="muted small">No comments yet.</p>'}
+        </div>`).join('')}
+      </div>`;
+  }
+  $('#fres').addEventListener('click', async e => {
+    const b = e.target.closest('.fb-del'); if(!b) return;
+    if(!(await confirmBox({title:'Remove this response?', text:'The whole response (ratings and comments) will be permanently deleted from the results and reports. Use this only for test entries or inappropriate comments.', ok:'Remove response'}))) return;
+    try{ await Admin.call('admin_delete_feedback', {p_id:b.dataset.id}); data.rows = data.rows.filter(r => r.id !== b.dataset.id); paint(); onData && onData(data); toast('Response removed'); }
+    catch(err){ if(err.status !== 401) toast('Could not remove the response.', true); }
+  });
+  async function load(){
+    if(!alive) return;
+    try{
+      const d = await Admin.call('admin_get_feedback', {p_session:s.id}, {retries:0, timeout:12000});
+      if(!alive || !d.session) return;
+      const changed = !data || d.rows.length !== data.rows.length || d.attendees !== data.attendees || d.session.feedback_open !== s.feedback_open;
+      if(d.session.feedback_open !== s.feedback_open){ s.feedback_open = d.session.feedback_open; paintStatus(); }
+      data = d; if(changed) paint(); onData && onData(d);
+    }catch(e){ if(!data && alive) $('#fres').innerHTML = '<div class="empty">Could not load feedback. It will retry automatically.</div>'; }
+  }
+  load();
+  const iv = setInterval(() => { if(!document.hidden && !host.classList.contains('hidden')) load(); }, Math.max(3, CONFIG.LIVE_REFRESH_SECONDS) * 1000);
+  return {stop(){ alive = false; clearInterval(iv); }, refresh: load};
+}
+
+/* ---------------- feedback reports */
+async function getFeedbackData(sessionId){
+  const d = await Admin.call('admin_get_feedback', {p_session:sessionId}, {retries:2, timeout:30000});
+  if(!d.session) throw new Error('Session not found');
+  const s = d.session, rows = d.rows, st = fbStats(rows), att = Number(d.attendees) || 0;
+  const info = [
+    ['Program Name', s.program_name], ['Facilitator', s.facilitator],
+    ['Program Date', nDays(s) > 1 ? `${dateRangeShort(s)}  (${nDays(s)} days)` : fmtDateShort(s.program_date)], ['Venue', s.venue || '–'],
+    ['Time', timeRange(s) || '–'], ['Training Duration', s.duration_minutes ? fmtDur(s.duration_minutes) + (nDays(s) > 1 ? ' per day' : '') : '–'],
+    ['Responses', att ? `${rows.length} of ${att} attendees  (${Math.round(rows.length / att * 100)}%)` : String(rows.length)], ['Report generated', fmtDateTime(Date.now()) + ' (GST)'],
+  ];
+  return {s, rows, st, att, info};
+}
+const fbReportName = (s, ext) => `Ciel_Feedback_${safeName(s.program_name)}_${s.program_date}.${ext}`;
+async function downloadFeedbackReport(sessionId, kind){
+  try{ if(kind === 'pdf'){ await loadScript(LIBS.jspdf); await loadScript(LIBS.autotable); } else await loadScript(LIBS.exceljs); }
+  catch(e){ toast('The report tools could not load. Check your internet connection.', true); return; }
+  let data;
+  try{ data = await getFeedbackData(sessionId); }catch(e){ if(e.status !== 401) toast('Could not fetch the feedback. Please try again.', true); return; }
+  if(!data.rows.length){ toast('There is no feedback to report yet.', true); return; }
+  try{ if(kind === 'pdf') await buildFeedbackPDF(data); else await buildFeedbackXLSX(data); toast('Feedback ' + (kind === 'pdf' ? 'PDF' : 'Excel') + ' downloaded'); }
+  catch(e){ console.error(e); toast('Something went wrong while building the report.', true); }
+}
+async function buildFeedbackPDF({s, rows, st, info}){
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({orientation:'portrait', unit:'mm', format:'a4', compress:true});
+  const W = 210, H = 297, M = 14;
+  const INK = hex('#00030C'), MARINA = hex('#124769'), GOLD = hex('#EEAE5E'), ZEBRA = hex('#FBF6EE'), GREY = hex('#5C6670'), LINE = hex('#E3DED4');
+  const logo = await loadImage(ASSETS.cielWhite); const logoH = 9, logoW = logoH * logo.naturalWidth / logo.naturalHeight;
+  function header(){
+    doc.setFillColor(...INK); doc.rect(0, 0, W, 24, 'F'); doc.setFillColor(...GOLD); doc.rect(0, 24, W, 0.9, 'F');
+    doc.addImage(ASSETS.cielWhite, 'PNG', M, 7.5, logoW, logoH, 'cielw', 'FAST');
+    doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text('Training Feedback Report', W - M, 12.5, {align:'right'});
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.8); doc.setTextColor(...GOLD); doc.text(`${HOTEL.toUpperCase()}  ·  ${DEPT.toUpperCase()}`, W - M, 17.5, {align:'right'});
+  }
+  header();
+  let y = 33; doc.setFontSize(8.6);
+  const [nameRow, ...rest] = info;
+  doc.setFont('helvetica', 'bold'); doc.setTextColor(...GREY); doc.text(nameRow[0].toUpperCase(), M, y);
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(...INK);
+  const nameLines = doc.splitTextToSize(String(nameRow[1]), W - 2 * M - 34).slice(0, 2);
+  doc.text(nameLines, M + 34, y); y += nameLines.length * 4.4 + 2;
+  rest.forEach(([k, v], i) => {
+    const x = M + (i % 2) * 92, yy = y + Math.floor(i / 2) * 6;
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(...GREY); doc.text(k.toUpperCase(), x, yy);
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(...INK); doc.text(doc.splitTextToSize(String(v), 54)[0], x + 34, yy);
+  });
+  y += Math.ceil(rest.length / 2) * 6 + 3;
+  // headline scores
+  const box = (x, w, big, label) => {
+    doc.setFillColor(...ZEBRA); doc.setDrawColor(...LINE); doc.roundedRect(x, y, w, 22, 2, 2, 'FD');
+    doc.setTextColor(...MARINA); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(big, x + w / 2, y + 11.5, {align:'center'});
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GREY); doc.text(label, x + w / 2, y + 18, {align:'center'});
+  };
+  const bw = (W - 2 * M - 8) / 3;
+  box(M, bw, String(rows.length), 'Responses');
+  box(M + bw + 4, bw, `${fmtAvg(st.overall)} / 5`, 'Overall rating');
+  box(M + 2 * (bw + 4), bw, `${fmtAvg(st.mean)} / 5`, 'Average of all questions');
+  y += 28;
+  doc.autoTable({
+    startY: y, margin:{left:M, right:M, top:32, bottom:18},
+    head:[['#', 'Question', 'Average', '5', '4', '3', '2', '1', 'Rated 4–5']],
+    body: FB_Q.map((x, i) => [i + 1, x.q, fmtAvg(st.per[i].avg), ...[5, 4, 3, 2, 1].map(k => st.per[i].dist[k - 1]), Math.round(st.per[i].fav * 100) + '%']),
+    theme:'plain', styles:{font:'helvetica', fontSize:8.6, textColor:INK, cellPadding:2.2, valign:'middle', lineColor:LINE, lineWidth:{bottom:0.2}},
+    headStyles:{fillColor:MARINA, textColor:255, fontStyle:'bold', fontSize:8}, alternateRowStyles:{fillColor:ZEBRA},
+    columnStyles:{0:{cellWidth:8, halign:'center'}, 1:{cellWidth:'auto'}, 2:{cellWidth:17, halign:'center', fontStyle:'bold'}, 3:{cellWidth:9, halign:'center'}, 4:{cellWidth:9, halign:'center'}, 5:{cellWidth:9, halign:'center'}, 6:{cellWidth:9, halign:'center'}, 7:{cellWidth:9, halign:'center'}, 8:{cellWidth:20, halign:'center'}},
+    didDrawPage: d => { if(d.pageNumber > 1) header(); },
+  });
+  doc.setFontSize(7.6); doc.setTextColor(...GREY); doc.setFont('helvetica', 'normal');
+  y = doc.lastAutoTable.finalY + 4.5;
+  doc.text('Columns 5 to 1 show how many people gave each star rating. Q1: 1 = Poor, 5 = Excellent. Q2–Q5: 1 = Strongly disagree, 5 = Strongly agree.', M, y);
+  y += 7;
+  FB_TEXT.forEach(t => {
+    const list = rows.filter(r => r[t.key]);
+    doc.autoTable({
+      startY: y, margin:{left:M, right:M, top:32, bottom:18},
+      head:[[{content:`${t.short}  (${list.length})`, colSpan:3}], ['#', 'Comment', 'Department']],
+      body: list.length ? list.map((r, i) => [i + 1, r[t.key], r.department || '–']) : [[{content:'No comments.', colSpan:3, styles:{textColor:GREY, fontStyle:'italic'}}]],
+      theme:'plain', styles:{font:'helvetica', fontSize:8.6, textColor:INK, cellPadding:2.2, valign:'top', lineColor:LINE, lineWidth:{bottom:0.2}, overflow:'linebreak'},
+      headStyles:{fillColor:MARINA, textColor:255, fontStyle:'bold', fontSize:8}, alternateRowStyles:{fillColor:ZEBRA},
+      columnStyles:{0:{cellWidth:8, halign:'center'}, 1:{cellWidth:'auto'}, 2:{cellWidth:38}},
+      didParseCell: d => { if(d.section === 'head' && d.row.index === 0){ d.cell.styles.fillColor = INK; d.cell.styles.fontSize = 9; } },
+      didDrawPage: d => { if(d.pageNumber > 1) header(); },
+    });
+    y = doc.lastAutoTable.finalY + 7;
+  });
+  if(y + 22 > H - 18){ doc.addPage(); header(); y = 40; }
+  y += 10; doc.setDrawColor(...INK); doc.setLineWidth(0.3); doc.setFontSize(8.6); doc.setTextColor(...INK);
+  doc.line(M, y, M + 80, y); doc.text('Reviewed by (Training Manager)', M, y + 5);
+  doc.line(M + 110, y, W - M, y); doc.text('Date', M + 110, y + 5);
+  const n = doc.getNumberOfPages();
+  for(let i = 1; i <= n; i++){
+    doc.setPage(i); doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.line(M, H - 12, W - M, H - 12);
+    doc.setFontSize(7.2); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GREY);
+    doc.text(`${HOTEL} – ${DEPT}`, M, H - 7.5); doc.text('Confidential – anonymous feedback, internal use only', W / 2, H - 7.5, {align:'center'}); doc.text(`Page ${i} of ${n}`, W - M, H - 7.5, {align:'right'});
+  }
+  doc.save(fbReportName(s, 'pdf'));
+}
+async function buildFeedbackXLSX({s, rows, st, info}){
+  const wb = new ExcelJS.Workbook(); wb.creator = `${HOTEL} – ${DEPT}`; wb.created = new Date();
+  const NAVY = 'FF124769', INK = 'FF00030C', GOLD = 'FFEEAE5E', ZEBRA = 'FFFBF6EE', LINE = 'FFE3DED4';
+  const logo = await loadImage(ASSETS.cielWhite), logoId = wb.addImage({base64:ASSETS.cielWhite, extension:'png'});
+  function titleBlock(ws, NC, title){
+    for(let r = 1; r <= 3; r++){ ws.getRow(r).height = r === 2 ? 32 : 16; for(let c = 1; c <= NC; c++) ws.getCell(r, c).fill = {type:'pattern', pattern:'solid', fgColor:{argb:INK}}; }
+    for(let c = 1; c <= NC; c++) ws.getCell(4, c).fill = {type:'pattern', pattern:'solid', fgColor:{argb:GOLD}}; ws.getRow(4).height = 3;
+    ws.addImage(logoId, {tl:{col:0.15, row:0.35}, ext:{width:38 * logo.naturalWidth / logo.naturalHeight, height:38}, editAs:'absolute'});
+    ws.mergeCells(2, 3, 2, NC); Object.assign(ws.getCell(2, 3), {value:title}); ws.getCell(2, 3).font = {name:'Calibri', size:18, bold:true, color:{argb:'FFFFFFFF'}}; ws.getCell(2, 3).alignment = {horizontal:'right', vertical:'middle'};
+    ws.mergeCells(3, 3, 3, NC); ws.getCell(3, 3).value = `${HOTEL.toUpperCase()}  ·  ${DEPT.toUpperCase()}`; ws.getCell(3, 3).font = {name:'Calibri', size:9, color:{argb:GOLD}}; ws.getCell(3, 3).alignment = {horizontal:'right', vertical:'top'};
+  }
+  const head = (row, n) => { row.height = 22; for(let c = 1; c <= n; c++){ const x = row.getCell(c); x.font = {name:'Calibri', size:10, bold:true, color:{argb:'FFFFFFFF'}}; x.fill = {type:'pattern', pattern:'solid', fgColor:{argb:NAVY}}; x.alignment = {vertical:'middle', horizontal:c <= 2 ? 'left' : 'center', wrapText:true}; } };
+  const body = (row, n, i, wrapCols = []) => { for(let c = 1; c <= n; c++){ const x = row.getCell(c); x.font = {name:'Calibri', size:10.5, color:{argb:INK}}; x.border = {bottom:{style:'thin', color:{argb:LINE}}}; x.alignment = {vertical:'top', horizontal: wrapCols.includes(c) || c === 2 ? 'left' : 'center', wrapText:true}; if(i % 2) x.fill = {type:'pattern', pattern:'solid', fgColor:{argb:ZEBRA}}; } };
+  // ---- Summary sheet
+  const ws = wb.addWorksheet('Summary', {views:[{showGridLines:false}]}); const NC = 9;
+  titleBlock(ws, NC, 'Training Feedback Report');
+  info.forEach(([k, v], i) => {
+    const row = ws.getRow(6 + i); row.height = 17;
+    const l = row.getCell(2); l.value = k; l.font = {name:'Calibri', size:9, bold:true, color:{argb:'FF5C6670'}}; l.alignment = {vertical:'middle'};
+    const c = row.getCell(3); c.value = v; c.font = {name:'Calibri', size:11, color:{argb:INK}}; c.alignment = {horizontal:'left', vertical:'middle'};
+    ws.mergeCells(6 + i, 3, 6 + i, 9);
+  });
+  let r = 6 + info.length + 1;
+  [[1, 2, 'Responses', rows.length], [3, 6, 'Overall rating (Q1)', Number(st.overall.toFixed(2))], [7, 9, 'Average of all questions', Number(st.mean.toFixed(2))]].forEach(([a, b, k, v], i) => {
+    const c = ws.getCell(r, a); c.value = k; c.font = {name:'Calibri', size:9, bold:true, color:{argb:'FF5C6670'}}; c.alignment = {horizontal:'center'};
+    const vv = ws.getCell(r + 1, a); vv.value = v; vv.font = {name:'Calibri', size:20, bold:true, color:{argb:NAVY}}; vv.alignment = {horizontal:'center', vertical:'middle'}; if(i) vv.numFmt = '0.0" / 5"';
+    for(const rr of [r, r + 1]) for(let cc = a; cc <= b; cc++) ws.getCell(rr, cc).fill = {type:'pattern', pattern:'solid', fgColor:{argb:ZEBRA}};
+    ws.mergeCells(r, a, r, b); ws.mergeCells(r + 1, a, r + 1, b);
+  });
+  ws.getRow(r + 1).height = 30; r += 3;
+  const hr = ws.getRow(r); hr.values = ['#', 'Question', 'Average', '5', '4', '3', '2', '1', 'Rated 4–5']; head(hr, NC);
+  FB_Q.forEach((x, i) => {
+    const row = ws.getRow(r + 1 + i);
+    row.values = [i + 1, x.q, Number(st.per[i].avg.toFixed(2)), ...[5, 4, 3, 2, 1].map(k => st.per[i].dist[k - 1]), st.per[i].fav];
+    body(row, NC, i); row.getCell(3).numFmt = '0.0'; row.getCell(3).font = {name:'Calibri', size:10.5, bold:true, color:{argb:NAVY}}; row.getCell(9).numFmt = '0%'; row.height = 30;
+  });
+  r += FB_Q.length + 2;
+  const note = ws.getCell(r, 1); note.value = 'Columns 5 to 1 show how many people gave each star rating. Q1: 1 = Poor, 5 = Excellent. Q2–Q5: 1 = Strongly disagree, 5 = Strongly agree.'; note.font = {name:'Calibri', size:9, italic:true, color:{argb:'FF5C6670'}}; ws.mergeCells(r, 1, r, NC);
+  r += 2; ws.getRow(r).height = 28;
+  ws.mergeCells(r, 1, r, 4); ws.getCell(r, 1).border = {bottom:{style:'thin', color:{argb:INK}}}; ws.mergeCells(r, 7, r, 9); ws.getCell(r, 7).border = {bottom:{style:'thin', color:{argb:INK}}};
+  ws.getCell(r + 1, 1).value = 'Reviewed by (Training Manager)'; ws.getCell(r + 1, 7).value = 'Date';
+  [6, 46, 10, 6, 6, 6, 6, 6, 11].forEach((w, i) => ws.getColumn(i + 1).width = w);
+  ws.pageSetup = {paperSize:9, orientation:'portrait', fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true, margins:{left:0.4, right:0.4, top:0.5, bottom:0.6, header:0.25, footer:0.25}};
+  ws.headerFooter = {oddFooter:`&L&8${HOTEL} – ${DEPT.replace('&', '&&')}&C&8Confidential – anonymous feedback&R&8Page &P of &N`};
+  // ---- Responses sheet
+  const wr = wb.addWorksheet('Responses', {views:[{state:'frozen', ySplit:5, showGridLines:false}]});
+  const cols = ['No.', 'Submitted', 'Department', ...FB_Q.map((x, i) => `Q${i + 1} ${x.short}`), ...FB_TEXT.map(t => t.short)];
+  titleBlock(wr, cols.length, 'Feedback Responses');
+  const h2 = wr.getRow(5); h2.values = cols; head(h2, cols.length); h2.height = 32;
+  rows.forEach((x, i) => {
+    const row = wr.getRow(6 + i);
+    row.values = [i + 1, fmtDateTime(x.submitted_at), x.department || '–', ...x.q.map(Number), x.most_useful || '', x.improvement || ''];
+    body(row, cols.length, i, [2, 3, 9, 10]);
+  });
+  [6, 17, 22, 11, 11, 11, 11, 11, 45, 45].forEach((w, i) => wr.getColumn(i + 1).width = w);
+  wr.autoFilter = {from:{row:5, column:1}, to:{row:5 + rows.length, column:cols.length}};
+  wr.pageSetup = {paperSize:9, orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0, printTitlesRow:'5:5', margins:{left:0.4, right:0.4, top:0.5, bottom:0.6, header:0.25, footer:0.25}};
+  wr.headerFooter = {oddFooter:`&L&8${HOTEL} – ${DEPT.replace('&', '&&')}&C&8Confidential – anonymous feedback&R&8Page &P of &N`};
+  const buf = await wb.xlsx.writeBuffer();
+  const blob = new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fbReportName(s, 'xlsx'); document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
 
 /* ====================================================== reports */
