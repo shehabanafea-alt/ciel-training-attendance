@@ -326,6 +326,7 @@ table.att tr.new td{animation:hl 2.4s ease}
 <body>
 <div id="app"></div>
 <div id="print-area"></div>
+<script src="cross-training.js"></script>
 
 <script>
 /* ====================================================== brand assets
@@ -468,8 +469,11 @@ function route(){
   if(!configured()) return renderSetup();
   if(parts[0] === 'session' && parts[1]) return renderParticipant(parts[1]);
   if(parts[0] === 'feedback' && parts[1]) return renderFeedback(parts[1]);
+  if(parts[0] === 'crosstraining') return renderCTApply();
+  if(parts[0] === 'ct' && parts[1]) return renderCTLink(parts[1]);
   if(parts[0] === 'admin'){
     if(!Admin.token()) return renderLogin();
+    if(parts[1] === 'ct') return parts[2] ? renderCTDetail(parts[2]) : renderCTAdmin();
     if(parts[1] === 's' && parts[2]) return renderSessionDetail(parts[2], parts[3] === 'feedback' ? 'feedback' : 'attendance');
     return renderDashboard();
   }
@@ -894,6 +898,7 @@ function topbar(){
     <img class="logo-light" src="${ASSETS.lockup}" alt="Ciel Dubai Marina, Vignette Collection by IHG">
     <img class="logo-dark" src="${ASSETS.cielWhite}" alt="Ciel Dubai Marina">
     <div class="t">Training Attendance · Admin</div><div class="sp"></div>
+    <a class="btn btn-ghost btn-sm" href="#/admin/ct">Cross Training</a>
     <button class="btn btn-ghost btn-sm" id="logout">Log out</button></div></header>`;
 }
 function bindTopbar(){ $('#logout').onclick = () => Admin.logout(); }
